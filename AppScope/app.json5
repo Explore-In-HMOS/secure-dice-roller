@@ -1,6 +1,6 @@
 {
   "app": {
-    "bundleName": "com.hmosdemos.secure_dice_roller",
+    "bundleName": "com.hmosdemos.wearable.secure_dice_roller",
     "vendor": "hmosdemos",
     "versionCode": 1000000,
     "versionName": "1.0.0",

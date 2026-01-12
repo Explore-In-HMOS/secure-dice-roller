@@ -44,7 +44,9 @@ ensure fair and unpredictable dice results.
 │   │  └──Index.ets                     // App start page
 ```
 
-# Supported Devices
+# Constraints and Restrictions
+
+## Supported Devices
 
 - Huawei Watch 5
 

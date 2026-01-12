@@ -8,24 +8,18 @@ struct Index {
   @State isRolling: boolean = false
 
   generateSecureRandomNumber(min: number, max: number): number {
-    try {
-      const rand = cryptoFramework.createRandom();
-      const randDataBlob = rand.generateRandomSync(1);
+    const rand = cryptoFramework.createRandom();
+    const randDataBlob = rand.generateRandomSync(1);
 
-      if (!randDataBlob || !randDataBlob.data || randDataBlob.data.length === 0) {
-        throw new Error('Failed to generate random bytes');
-      }
-
-      const randomByte = new Uint8Array(randDataBlob.data)[0];
-      const range = max - min + 1;
-      const result = min + (randomByte % range);
-
-      return Math.max(min, Math.min(max, result));
-
-    } catch (error) {
-      console.error('Secure random failed, using fallback:', error);
-      return min + Math.floor(Math.random() * (max - min + 1));
+    if (!randDataBlob || !randDataBlob.data || randDataBlob.data.length === 0) {
+      throw new Error('Failed to generate random bytes');
     }
+
+    const randomByte = new Uint8Array(randDataBlob.data)[0];
+    const range = max - min + 1;
+    const result = min + (randomByte % range);
+
+    return Math.max(min, Math.min(max, result));
   }
 
   async rollDice() {
@@ -41,7 +35,7 @@ struct Index {
     this.diceResult = this.generateSecureRandomNumber(1, 6);
     this.message = `${this.diceResult}`;
 
-    console.log(`Dice rolled: ${this.diceResult}`);
+    console.info(`Dice rolled: ${this.diceResult}`);
     this.isRolling = false;
   }
 
